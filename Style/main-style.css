@@ -193,7 +193,7 @@ body.has-maximized-window #menubar {
 }
 
 #start-btn {
-    background: rgb(126, 54, 194);
+    background: url('./screenshots/Icons/Browser Logo 2.png');
     border: 2px solid var(--black);
     color: white;
     font-size: 18px;
