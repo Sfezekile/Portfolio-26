@@ -88,6 +88,7 @@ body {
     z-index: 1000;
     color: var(--text);
     gap: 8px;
+    background: #65abfd5c;
 
     transition: transform .18s ease, opacity .18s ease;
     
