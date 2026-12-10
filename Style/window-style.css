@@ -394,3 +394,12 @@ li button:hover {
     gap: 14px;
     /* align-content: center; */
 }
+
+#win-project iframe { 
+    flex: 1; 
+    border: 0; 
+    background: white; 
+}
+#win-project .window-header:active ~ iframe { 
+    pointer-events: none; /* smoother dragging */
+} 
