@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
         WindowManager: !!window.WindowManager,
         Browser: !!window.Browser,
         FileFinder: !!window.FileFinder,
-        Terminal: !!window.Terminal
+        Terminal: !!window.Terminal,
         Notes: !!window.Notes
     });
 });
