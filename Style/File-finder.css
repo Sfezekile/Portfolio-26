@@ -221,3 +221,29 @@ li button:hover {
     gap: 14px;
     /* align-content: center; */
 }
+
+#fileSearch { 
+    margin-left: auto; 
+    margin-right: 8px; 
+    padding: 4px 8px; 
+    border: 1px solid #ccc; 
+    border-radius: 6px; 
+}
+#win-filefinder nav button.selected { 
+    background: #cfe3ff; 
+}
+#win-filefinder .page-control button:disabled { 
+    opacity: .3; 
+}
+#win-filefinder .list-view .file:hover { 
+    background: #e3efff; 
+}
+#win-filefinder .file[data-demo] .file-name::after { 
+    content: ' ▶ Live'; 
+    color: #1267CA; 
+    font-size: 11px; 
+}
+.finder-msg { 
+    color: #555; 
+    padding: 16px; 
+}
