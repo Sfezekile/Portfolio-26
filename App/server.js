@@ -18,6 +18,8 @@ async function fetchGitHubRepos() {
         }
 
         const repos = await response.json();
+        repoCache = repos; 
+        repoCacheTime = Date.now(); 
         return repos;
     } catch (error) {
         console.error('Error fetching GitHub repos:', error);
