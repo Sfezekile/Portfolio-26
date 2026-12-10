@@ -138,13 +138,18 @@ function makeDraggable(winEl) {
     });
 
     document.addEventListener('mousemove', function (e) {
+        const menubarHeight = document.getElementById('menubar').offsetHeight;
+        
         if (!isDragging) return;
         let left = e.clientX - offsetX;
         let top = e.clientY - offsetY;
         left = Math.max(0, Math.min(left, window.innerWidth - winEl.offsetWidth));
-        top = Math.max(0, Math.min(top, window.innerHeight - winEl.offsetHeight));
+        top = Math.max(menubarHeight, Math.min(top, window.innerHeight - winEl.offsetHeight - 50));
         winEl.style.left = left + 'px';
         winEl.style.top = top + 'px';
+
+        if (e.target.closest('.window-control')) return;
+        if (winEl.classList.contains('maximized')) return;
     });
 
     document.addEventListener('mouseup', function () {
