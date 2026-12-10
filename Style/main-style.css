@@ -192,6 +192,7 @@ body.has-maximized-window #menubar {
 }
 
 #start-btn {
+    background: transparent;
     border: none;
     color: white;
     font-size: 18px;
