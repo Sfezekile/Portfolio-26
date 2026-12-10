@@ -142,7 +142,7 @@ function makeDraggable(winEl) {
         let left = e.clientX - offsetX;
         let top = e.clientY - offsetY;
         left = Math.max(0, Math.min(left, window.innerWidth - winEl.offsetWidth));
-        top = Math.max(0, Math.min(top, window.innerHeight - winEl.offsetHeight - 50));
+        top = Math.max(0, Math.min(top, window.innerHeight - winEl.offsetHeight));
         winEl.style.left = left + 'px';
         winEl.style.top = top + 'px';
     });
