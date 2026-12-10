@@ -1,6 +1,6 @@
 // GitHub API configuration
 const GITHUB_USERNAME = 'Sfezekile'; // Your GitHub username
-const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos`;
+const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`;
 
 // Function to fetch repositories from GitHub
 let repoCache = null, repoCacheTime = 0;
