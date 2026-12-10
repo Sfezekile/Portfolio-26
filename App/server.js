@@ -73,7 +73,7 @@ function createRepoHTML(repo) {
     const repoName = repo.name.replace(/-/g, ' ').replace(/_/g, ' ');
 
     return `
-        <a href="${repo.html_url}" target="_blank" class="file">
+        <a href="${repo.html_url}" target="_blank" class="file" ${repo.homepage ? `data-demo="${repo.homepage}"` : ''}>
             <div class="folder-img"><img src="${icon}" alt=""></div>
             <span class="file-name">${repoName}</span>
             <span class="file-date">${formatDate(repo.updated_at)}</span>
