@@ -42,7 +42,7 @@ const researchFolder = {
 };
 
 function ShowOnly(id) {
-    ['home', 'miniProject', 'caseStudies', 'research'].forEach(sectionId => {
+    ['home', 'miniProject', 'caseStudies', 'research', 'allRepos'].forEach(sectionId => {
         document.getElementById(sectionId).style.display = (sectionId === id) ? 'grid' : 'none';
     });
 }
@@ -105,6 +105,20 @@ async function OpenResearchModel() {
 
     document.getElementById('research').innerHTML = html;
 }
+
+async function OpenAllModel() {
+    ShowOnly('allRepos');
+    document.querySelector('.page-path').textContent = 'All Repos';
+
+    const repos = await fetchGitHubRepos();
+    const html = repos.length
+        ? FILE_LIST_HEADER + repos.map(createRepoHTML).join('')
+        : '<p>Could not load repos. Try again later.</p>';
+
+    document.getElementById('allRepos').innerHTML = html;
+}
+
+window.OpenAllModel = OpenAllModel;
 
 window.FileFinder = { OpenHomeModel, OpenMiniModel, OpenCaseModel, OpenResearchModel, ShowOnly };
 // kept as globals too since the HTML uses inline onclick=""
