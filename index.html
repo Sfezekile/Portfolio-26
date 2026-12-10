@@ -635,6 +635,7 @@ message and make it your own.
                         <span class="sub-header">Projects</span>
                         <li>
                             <ul class="sub-nav">
+                                <li><button onclick="OpenAllModel()"><i class="ri-folder-6-fill"></i> All Projects</button></li>
                                 <li><button onclick="OpenMiniModel()"><i class="ri-folder-6-fill"></i> Mini
                                         Projects</button></li>
                                 <li><button onclick="OpenCaseModel()"><i class="ri-folder-6-fill"></i> Case
@@ -667,11 +668,16 @@ message and make it your own.
                             <div class="folder-img"><img src="screenshots/Icons/Folder icon.png" alt=""></div>
                             <span>Research</span>
                         </button>
+                        <button onclick="OpenAllModel()" class="folder">
+                            <div class="folder-img"><img src="screenshots/Icons/Folder icon.png" alt=""></div>
+                            <span>All Repos</span>
+                        </button>
                     </section>
 
                     <section class="model list-view" id="miniProject" style="display:none;"></section>
                     <section class="model list-view" id="caseStudies" style="display:none;"></section>
                     <section class="model list-view" id="research" style="display:none;"></section>
+                    <section class="model list-view" id="allRepos" style="display:none;"></section>
                 </div>
             </div>
         </div>
