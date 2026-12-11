@@ -37,10 +37,14 @@ async function showFolder(id) {
 
     const section = document.getElementById(id);
     section.innerHTML = '<p class="finder-msg">Loading…</p>';
-    const repos = categorizeRepos(await fetchGitHubRepos())[folder.key];
+    const all = await fetchGitHubRepos();
+    const repos = categorizeRepos(all)[folder.key];
+    const message = all.length
+        ? 'Nothing to show here.'
+        : 'Couldn’t reach GitHub. <a href="https://github.com/Sfezekile" target="_blank">View my repos there</a>.';
     section.innerHTML = repos.length
         ? FILE_LIST_HEADER + repos.map(createRepoHTML).join('')
-        : '<p class="finder-msg">Nothing to show here.</p>';
+        : `<p class="finder-msg">${message}</p>`;
     filterFiles();
 }
 
