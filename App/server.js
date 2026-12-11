@@ -2,31 +2,33 @@
 const GITHUB_USERNAME = 'Sfezekile'; // Your GitHub username
 const GITHUB_API_URL = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=updated`;
 
-// Function to fetch repositories from GitHub
-let repoCache = null, repoCacheTime = 0;
-async function fetchGitHubRepos() {
-    if (repoCache && Date.now() - repoCacheTime < 5 * 60 * 1000) return repoCache;
+const REPO_CACHE_KEY = 'myos_repos';
+let pendingRequest = null;
+
+function readCache() {
+    try { return JSON.parse(localStorage.getItem(REPO_CACHE_KEY)); }
+    catch { return null; }
+}
+
+async function requestRepos(oldCache) {
     try {
-        const response = await fetch(GITHUB_API_URL, {
-            headers: {
-                'Accept': 'application/vnd.github.v3+json'
-            }
-        });
-
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
+        const response = await fetch(GITHUB_API_URL);
+        if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
         const repos = await response.json();
-        repoCache = repos; 
-        repoCacheTime = Date.now(); 
+        localStorage.setItem(REPO_CACHE_KEY, JSON.stringify({ repos, time: Date.now() }));
         return repos;
     } catch (error) {
         console.error('Error fetching GitHub repos:', error);
-        return [];
+        return oldCache?.repos ?? []; // old data is better than empty folders
     }
-    repoCache = repos; repoCacheTime = Date.now();
-    return repos;
+}
+
+async function fetchGitHubRepos() {
+    const cache = readCache();
+    if (cache && Date.now() - cache.time < 10 * 60 * 1000) return cache.repos;
+    // if a request is already running, share it
+    pendingRequest ??= requestRepos(cache).finally(() => pendingRequest = null);
+    return pendingRequest;
 }
 
 // Function to filter and organize repos by category
