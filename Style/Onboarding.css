@@ -134,6 +134,10 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
+
+    img {
+        width: 30px;
+    }
 }
 
 .intro-card .intro-tips li {
