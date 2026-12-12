@@ -1,0 +1,20 @@
+:root {
+    /* url(...) then hotspot "x y" (the exact pixel that counts as the click point) */
+    --cur-grab:     url('../screenshots/Cursors/grab.svg') 16 16, grab;
+    --cur-grabbing: url('../screenshots/Cursors/grabbing.svg') 16 16, grabbing;
+    --cur-pointer:  url('../screenshots/Cursors/pointer.svg') 14 3, pointer;
+    --cur-click:    url('../screenshots/Cursors/click.svg') 14 3, pointer;
+}
+
+.window-header { cursor: var(--cur-grab) !important; }
+
+:is(button, a, .taskbar-icon, .tab, .folder, .file, [onclick]) {
+    cursor: var(--cur-pointer) !important;
+}
+:is(button, a, .taskbar-icon, .tab, .folder, .file, [onclick]):active {
+    cursor: var(--cur-click) !important;
+}
+button:disabled { cursor: default !important; }
+
+/* while a window is being dragged, keep the closed hand everywhere */
+body.is-dragging, body.is-dragging * { cursor: var(--cur-grabbing) !important; }

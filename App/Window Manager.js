@@ -132,7 +132,7 @@ function makeDraggable(winEl) {
         const rect = winEl.getBoundingClientRect();
         offsetX = e.clientX - rect.left;
         offsetY = e.clientY - rect.top;
-        winEl.style.cursor = 'grabbing';
+        document.body.classList.add('is-dragging');
         bringToFront(winEl);
         e.preventDefault();
     });
@@ -155,7 +155,7 @@ function makeDraggable(winEl) {
     document.addEventListener('mouseup', function () {
         if (isDragging) {
             isDragging = false;
-            winEl.style.cursor = '';
+            document.body.classList.remove('is-dragging');
         }
     });
 }
