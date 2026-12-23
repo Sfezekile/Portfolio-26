@@ -203,6 +203,7 @@ body.has-maximized-window #menubar {
     align-items: center;
     gap: 8px;
     font-weight: 500;
+    transition: all 0.2s ease;
     transition: background 0.2s;
     flex-shrink: 0;
     border-right: 1px solid var(--sub-header);
