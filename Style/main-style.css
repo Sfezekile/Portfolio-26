@@ -252,7 +252,7 @@ body.has-maximized-window #menubar {
     min-width: 40px;
 }
 
-.taskbar-icon:hover {
+.taskbar-icon:hover, #start-btn:hover {
     transform: scale(1.05);
 }
 
