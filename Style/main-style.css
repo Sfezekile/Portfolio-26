@@ -260,12 +260,12 @@ body.has-maximized-window #menubar {
     display: flex;
     align-items: center;
     font-size: 28px;
-    width: 50px;
+    width: 45px;
     text-shadow: 0 1px 3px rgb(0 0 0);
 }
 .icon-img, .logo img {
-    width: 55px;
-    height: 50px;
+    width: 45px;
+    height: 45px;
     line-height: 0.75;
 }
 .taskbar-icon.active::after {
