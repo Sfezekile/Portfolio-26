@@ -196,7 +196,7 @@ body.has-maximized-window #menubar {
     border: none;
     color: white;
     font-size: 18px;
-    padding: 5px 6px 7px 5px;
+    padding: 5px 6px 5px 5px;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -243,7 +243,7 @@ body.has-maximized-window #menubar {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 8px 0;
+    padding: 5px 0;
     gap: 3px;
     font-weight: 500;
     transition: all 0.2s ease;
@@ -260,12 +260,12 @@ body.has-maximized-window #menubar {
     display: flex;
     align-items: center;
     font-size: 28px;
-    width: 45px;
+    width: 50px;
     text-shadow: 0 1px 3px rgb(0 0 0);
 }
 .icon-img, .logo img {
-    width: 45px;
-    height: 35px;
+    width: 55px;
+    height: 50px;
     line-height: 0.75;
 }
 .taskbar-icon.active::after {
