@@ -224,11 +224,6 @@ body.has-maximized-window #menubar {
     opacity: 1;
 }
 
-#start-btn:hover {
-    transition: all 0.9s ease-in;
-    background: rgba(255,255,255,0.2);
-}
-
 #start-btn .logo {
     font-size: 20px;
 }
